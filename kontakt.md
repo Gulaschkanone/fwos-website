@@ -39,6 +39,7 @@ layout: page
       <p>{{ site.title }}<br>{{ site.contact.strasse }}<br>{{ site.contact.ort }}</p>
       <h3 style="margin-top:20px;">Erreichbarkeit</h3>
       <p>
+        <a href="mailto:{{ site.contact.info_email }}">{{ site.contact.info_email }}</a><br>
         <a href="mailto:{{ site.contact.email }}">{{ site.contact.email }}</a><br>
         <a href="tel:{{ site.contact.telefon | replace: ' ', '' }}">{{ site.contact.telefon }}</a>
       </p>
@@ -46,8 +47,9 @@ layout: page
 
     <div class="panel">
       <h3>Nachricht schreiben</h3>
-      <!-- Hinweis: Formular-Backend nötig, siehe mitglied-werden.md -->
-      <form class="form-grid" action="#" method="POST">
+      <form class="form-grid" action="{{ site.formular_url }}" method="POST">
+        <input type="hidden" name="_subject" value="Webseite: Kontaktanfrage">
+        <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
         <div>
           <label for="c-name">Name</label>
           <input type="text" id="c-name" name="name" required>

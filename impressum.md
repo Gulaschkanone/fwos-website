@@ -10,6 +10,7 @@ layout: page
 {{ site.title }}<br>
 {{ site.contact.strasse }}<br>
 {{ site.contact.ort }}<br>
+{{ site.contact.info_email }}<br>
 {{ site.contact.email }}
 
 ## Haftungsausschluss
@@ -18,4 +19,4 @@ Der Herausgeber übernimmt keinerlei Gewähr für die Aktualität, Richtigkeit u
 
 ## Datenschutz
 
-Über das Kontaktformular übermittelte Daten werden ausschliesslich zur Bearbeitung deiner Anfrage verwendet und nicht an Dritte weitergegeben.
+Über die Formulare übermittelte Daten werden ausschliesslich zur Bearbeitung deiner Anfrage verwendet. Für die Zustellung per E-Mail nutzen wir den externen Dienst [FormSubmit](https://formsubmit.co); deine Angaben werden dazu an diesen Dienst übertragen.

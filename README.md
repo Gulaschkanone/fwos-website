@@ -134,10 +134,12 @@ impressum.md            Impressum / Datenschutz
    `standort`, `order` (Sortierung in der Übersicht) und optional `image`
    (Pfad zu einem Foto unter `assets/images/fahrzeuge/`) — ohne Bild wird
    ersatzweise das `icon`-Emoji angezeigt.
-6. **Formulare**: Die Formulare auf `mitglied-werden.md` und `kontakt.md`
-   sind rein statisch (Jekyll erzeugt kein Backend). Für echten Versand z. B.
-   [Formspree](https://formspree.io) oder Netlify Forms anbinden (URL im
-   `action`-Attribut eintragen).
+6. **Formulare**: `mitglied-werden.md` und `kontakt.md` senden vorübergehend
+   über [FormSubmit](https://formsubmit.co) an `info@fwos.ch` (Einstellung
+   `formular_url` in `_config.yml`). Beim ersten Absenden schickt FormSubmit
+   eine Aktivierungsmail an diese Adresse; erst nach dem Klick darin werden
+   Anfragen zugestellt. Wird der Dienst gewechselt, auch den Datenschutztext
+   in `impressum.md` anpassen.
 
 ## Deployment
 

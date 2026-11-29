@@ -29,7 +29,12 @@ contact:
   kommandant: "Hptm. Markus Jaussi"
   strasse: "Weihermatte 3"
   ort: "6210 Sempach"
+  info_email: "info@fwos.ch"
   email: "kommandant@fwos.ch"
+
+# Formulare (Kontakt, Mitglied werden): vorübergehend über den Dienst FormSubmit,
+# der die Eingaben per Mail weiterleitet. Kein SMTP-Login nötig.
+formular_url: "https://formsubmit.co/info@fwos.ch"
 
 # Notrufnummern (Panel "Im Notfall")
 emergency_numbers:

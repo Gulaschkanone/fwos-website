@@ -38,6 +38,7 @@
         <ul>
           <li>{{ site.contact.strasse }}</li>
           <li>{{ site.contact.ort }}</li>
+          <li><a href="mailto:{{ site.contact.info_email }}">{{ site.contact.info_email }}</a></li>
           <li><a href="mailto:{{ site.contact.email }}">{{ site.contact.email }}</a></li>
           <li><a href="tel:{{ site.contact.telefon | replace: ' ', '' }}">{{ site.contact.telefon }}</a></li>
         </ul>

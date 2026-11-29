@@ -15,13 +15,9 @@ Dann melde dich bei uns. Wir setzen uns mit dir in Verbindung.
 
 <h2>Interessiert?</h2>
 
-<!--
-  Hinweis: Jekyll erzeugt eine rein statische Website. Damit dieses Formular
-  tatsächlich E-Mails verschickt, muss ein Formular-Backend angebunden werden,
-  z. B. Formspree (https://formspree.io) oder Netlify Forms. Bis dahin dient
-  das Formular als Vorlage.
--->
-<form class="form-grid" action="#" method="POST">
+<form class="form-grid" action="{{ site.formular_url }}" method="POST">
+  <input type="hidden" name="_subject" value="Webseite: Interesse an Mitgliedschaft">
+  <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
   <div>
     <label for="name">Name</label>
     <input type="text" id="name" name="name" required>
