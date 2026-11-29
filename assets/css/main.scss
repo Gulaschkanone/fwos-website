@@ -181,7 +181,8 @@ p { margin: 0 0 1em; }
 }
 .main-nav a {
   display: block;
-  padding: 10px 14px;
+  padding: 10px;
+  white-space: nowrap;
   border-radius: $radius;
   color: $ink;
   font-weight: 600;
