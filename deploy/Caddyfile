@@ -6,6 +6,8 @@
 fwos.ch {
     root * /var/www/fwos
     encode zstd gzip
+    # Öffentlicher Terminkalender (Abo-Links und termine.json) kommt aus der App
+    reverse_proxy /kalender/* 127.0.0.1:8000
     file_server
     header {
         Strict-Transport-Security "max-age=31536000"

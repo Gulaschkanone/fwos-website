@@ -1,10 +1,10 @@
-// Terminkalender: lädt die öffentlichen Termine aus der App (app.fwos.ch/kalender)
+// Terminkalender: lädt die öffentlichen Termine aus der App (über fwos.ch/kalender)
 // und zeigt sie mit FullCalendar als Monat (Bildschirm) bzw. Liste (Handy).
 (function () {
   var wurzel = document.querySelector('.termine');
   if (!wurzel || typeof FullCalendar === 'undefined') return;
 
-  var basis = (wurzel.dataset.kalenderUrl || 'https://app.fwos.ch/kalender').replace(/\/$/, '');
+  var basis = (wurzel.dataset.kalenderUrl || 'https://fwos.ch/kalender').replace(/\/$/, '');
   var abos = { '': 'fwos', '1': 'fwos-zug1', '2': 'fwos-zug2' };
   var namen = { '': 'aller Formationen', '1': 'für Zug 1', '2': 'für Zug 2' };
   var zug = '';
