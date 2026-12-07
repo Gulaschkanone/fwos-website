@@ -85,7 +85,7 @@ Das aktuelle Organigramm der {{ site.title }} zeigt unsere Kommandostruktur und 
         </div>
         <div class="orgchart-node orgchart-node--material">
           <span class="orgchart-role">Materialwart Stv.</span>
-          <span class="orgchart-name">Sdf Gregor Amrein<br>Sdf Philipp Erni</span>
+          <span class="orgchart-name">Sdt Roger Schmidiger<br>Sdf Philipp Erni</span>
         </div>
       </div>
     </div>
