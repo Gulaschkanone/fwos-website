@@ -607,7 +607,7 @@ $og-material: #B7862C;
   z-index: 0;
 }
 .orgchart-svg line {
-  stroke: $line;
+  stroke: #CDBFBB;            // etwas kräftiger als $line, damit die Linien lesbar sind
   stroke-width: 2;
 }
 
@@ -682,7 +682,10 @@ $og-material: #B7862C;
   gap: 10px;
 }
 .orgchart-col-title {
-  margin: 0 0 2px;
+  align-self: center;         // schmal, damit die Mittellinie nur hinter dem Text verschwindet
+  margin: 0 0 30px;           // Platz für Verteiler und Abzweiger zu den Gruppen
+  padding: 2px 10px;
+  background: $paper-soft;
   text-align: center;
   font-size: .78rem;
   font-weight: 700;
@@ -691,6 +694,12 @@ $og-material: #B7862C;
   color: $ink-soft;
 }
 .orgchart-col--stab { justify-content: flex-start; }
+// Zweite Reihe (zugübergreifende Bereiche): zwei Spalten, gleich breit wie
+// die Spalten der ersten Reihe und darunter zentriert.
+.orgchart-columns--zweite-reihe {
+  grid-template-columns: repeat(2, 1fr);
+  width: calc((100% - 56px) * 2 / 3 + 28px);
+}
 
 // Zwei zusammengehörige Funktionen (z. B. Kommandant Stv. 1 und 2): untereinander,
 // nebeneinander wären die Karten in einer Drittelsspalte zu schmal für Namen.
@@ -698,6 +707,26 @@ $og-material: #B7862C;
   display: grid;
   grid-template-columns: 1fr;
   gap: 10px;
+}
+// Unterstellte Funktionen: eingerückt unter der vorgesetzten Karte,
+// Winkellinien zeichnet main.js. Unterbäume dürfen verschachtelt sein.
+.orgchart-subtree {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.orgchart-subtree-children {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-left: 28px;
+}
+@media (max-width: 820px) {
+  .orgchart-subtree-children {
+    border-left: 2px solid $line;
+    padding-left: 12px;
+    margin-left: 14px;
+  }
 }
 // Aufzählungen (Fahrzeuge) nur zwischen den Einträgen umbrechen
 .orgchart-liste > span { white-space: nowrap; }
@@ -735,9 +764,12 @@ $og-material: #B7862C;
 
 @media (max-width: 820px) {
   .orgchart { gap: 24px; }
-  .orgchart-columns {
+  .orgchart-col-title { margin-bottom: 2px; }   // ohne Linien kein Zusatzabstand
+  .orgchart-columns,
+  .orgchart-columns--zweite-reihe {
     grid-template-columns: 1fr;
     gap: 32px;
+    width: 100%;
   }
 }
 

@@ -60,65 +60,92 @@ document.addEventListener("DOMContentLoaded", function () {
     if (window.innerWidth <= STACK_BREAKPOINT) return;
 
     var command = root.querySelector('[data-og-role="command"]');
-    var cols = Array.prototype.slice.call(root.querySelectorAll(".orgchart-col"));
-    var magazin = root.querySelector('[data-og-role="magazin"]');
-    if (!command || !cols.length) return;
+    var rows = Array.prototype.slice.call(root.querySelectorAll(".orgchart-columns"));
+    if (!command || !rows.length) return;
 
     var cmdRect = rectRelativeTo(command, root);
 
-    var colInfo = cols.map(function (col) {
-      var blocks = Array.prototype.slice.call(
-        col.querySelectorAll(":scope > .orgchart-node, :scope > .orgchart-node-pair")
-      );
-      var title = col.querySelector(".orgchart-col-title");
-      if (!blocks.length) return null;
-      return {
-        blocks: blocks.map(function (b) { return rectRelativeTo(b, root); }),
-        titleBottom: title ? rectRelativeTo(title, root).bottom : cmdRect.bottom
-      };
-    });
-    if (colInfo.indexOf(null) !== -1) return;
-
-    // Horizontal branch sits below the lowest column title, so no line
-    // ever crosses a title label.
-    var barY = Math.max.apply(
-      null,
-      colInfo.map(function (c) { return c.titleBottom; })
-    ) + 10;
-
-    var firstBlockRects = colInfo.map(function (c) { return c.blocks[0]; });
-    var firstX = firstBlockRects[0].centerX;
-    var lastX = firstBlockRects[firstBlockRects.length - 1].centerX;
-
-    // Trunk: command -> branch bar
-    svg.appendChild(makeLine(cmdRect.centerX, cmdRect.bottom, cmdRect.centerX, barY));
-    // Branch bar spanning the outer columns
-    svg.appendChild(makeLine(firstX, barY, lastX, barY));
-    // Stems: bar -> each column's first box
-    firstBlockRects.forEach(function (rect) {
-      svg.appendChild(makeLine(rect.centerX, barY, rect.centerX, rect.top));
-    });
-
-    // Spine within each column, connecting stacked boxes (drawn behind the
-    // opaque cards, so it only shows in the gaps between them).
-    colInfo.forEach(function (c) {
-      if (c.blocks.length < 2) return;
-      var x = c.blocks[0].centerX;
-      var topY = c.blocks[0].centerY;
-      var bottomY = c.blocks[c.blocks.length - 1].centerY;
-      svg.appendChild(makeLine(x, topY, x, bottomY));
-    });
-
-    // Middle column -> Magazin
-    if (magazin) {
-      var middle = colInfo[Math.floor(colInfo.length / 2)];
-      var lastBlock = middle.blocks[middle.blocks.length - 1];
-      var magRect = rectRelativeTo(magazin, root);
-      // Senkrecht von der mittleren Spalte nach unten (Magazin ist breiter und darunter zentriert)
-      svg.appendChild(
-        makeLine(lastBlock.centerX, lastBlock.bottom, lastBlock.centerX, magRect.top)
-      );
+    // Die Karte, an der eine Verbindung andockt: bei einem Unterbaum dessen Kopf.
+    function anchorOf(el) {
+      if (el.classList.contains("orgchart-subtree")) {
+        return el.querySelector(":scope > .orgchart-node");
+      }
+      return el;
     }
+
+    // Die Mittellinie beginnt beim Kommando und führt Reihe für Reihe nach unten.
+    var trunkX = cmdRect.centerX;
+    var trunkY = cmdRect.bottom;
+
+    rows.forEach(function (row) {
+      var cols = Array.prototype.slice.call(row.querySelectorAll(":scope > .orgchart-col"));
+      var colInfo = cols.map(function (col) {
+        var blocks = Array.prototype.slice.call(
+          col.querySelectorAll(
+            ":scope > .orgchart-node, :scope > .orgchart-node-pair, :scope > .orgchart-subtree"
+          )
+        );
+        var title = col.querySelector(".orgchart-col-title");
+        if (!blocks.length) return null;
+        return {
+          blocks: blocks.map(function (b) { return rectRelativeTo(anchorOf(b), root); }),
+          titleBottom: title ? rectRelativeTo(title, root).bottom : trunkY
+        };
+      }).filter(Boolean);
+      if (!colInfo.length) return;
+
+      var firstBlockRects = colInfo.map(function (c) { return c.blocks[0]; });
+
+      // Verteiler mittig zwischen der tiefsten Spaltenüberschrift und der
+      // höchsten ersten Karte: keine Linie läuft durch eine Überschrift, und
+      // die Abzweiger zu den Gruppen bleiben deutlich sichtbar.
+      var barY = (
+        Math.max.apply(null, colInfo.map(function (c) { return c.titleBottom; })) +
+        Math.min.apply(null, firstBlockRects.map(function (r) { return r.top; }))
+      ) / 2;
+
+      var xs = firstBlockRects.map(function (r) { return r.centerX; }).concat(trunkX);
+
+      svg.appendChild(makeLine(trunkX, trunkY, trunkX, barY));
+      svg.appendChild(makeLine(Math.min.apply(null, xs), barY, Math.max.apply(null, xs), barY));
+      firstBlockRects.forEach(function (rect) {
+        svg.appendChild(makeLine(rect.centerX, barY, rect.centerX, rect.top));
+      });
+
+      // Gleichrangige Karten untereinander (Kommandostab): Längslinie hinter
+      // den Karten, sichtbar nur in den Lücken.
+      colInfo.forEach(function (c) {
+        if (c.blocks.length < 2) return;
+        var x = c.blocks[0].centerX;
+        svg.appendChild(makeLine(x, c.blocks[0].centerY, x, c.blocks[c.blocks.length - 1].top));
+      });
+
+      // Weiter zur nächsten Reihe geht es von der untersten Karte der Spalte,
+      // die auf der Mittellinie liegt (Kommandostab).
+      var middle = colInfo.filter(function (c) {
+        var r = c.blocks[0];
+        return r.left <= trunkX && trunkX <= r.right;
+      })[0];
+      if (middle) trunkY = middle.blocks[middle.blocks.length - 1].bottom;
+      else trunkY = barY;
+    });
+
+    // Unterstellungen: Winkellinie vom linken Rand der vorgesetzten Karte nach
+    // unten und waagrecht zu jeder eingerückten Karte (auch verschachtelt).
+    Array.prototype.forEach.call(root.querySelectorAll(".orgchart-subtree"), function (tree) {
+      var head = anchorOf(tree);
+      var children = tree.querySelectorAll(":scope > .orgchart-subtree-children > *");
+      if (!head || !children.length) return;
+      var headRect = rectRelativeTo(head, root);
+      var x = headRect.left + 14;
+      var lastY = headRect.bottom;
+      Array.prototype.forEach.call(children, function (child) {
+        var r = rectRelativeTo(anchorOf(child), root);
+        svg.appendChild(makeLine(x, r.centerY, r.left, r.centerY));
+        lastY = r.centerY;
+      });
+      svg.appendChild(makeLine(x, headRect.bottom, x, lastY));
+    });
   }
 
   function debounce(fn, wait) {

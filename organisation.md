@@ -44,48 +44,36 @@ Das aktuelle Organigramm der {{ site.title }} zeigt unsere Kommandostruktur und 
     <div class="orgchart-col">
       <h3 class="orgchart-col-title">Zug 1</h3>
 
-      <div class="orgchart-node orgchart-node--zug">
-        <span class="orgchart-role">Zugführer Zug 1</span>
-        <span class="orgchart-name">Oblt Erwin Burkard</span>
-        <span class="orgchart-role">Zugführer Stv. Zug 1</span>
-        <span class="orgchart-name">Lt Kilian Bussmann</span>
-      </div>
-
-      <div class="orgchart-node orgchart-node--fach">
-        <span class="orgchart-role">Atemschutzoffizier</span>
-        <span class="orgchart-name">Lt Kilian Bussmann</span>
-      </div>
-
-      <div class="orgchart-node orgchart-node--fach">
-        <span class="orgchart-role">Atemschutzoffizier</span>
-        <span class="orgchart-name">Lt Patrick von Niederhäusern</span>
-      </div>
-
-      <div class="orgchart-node orgchart-node--fach">
-        <span class="orgchart-role">Atemschutzoffizier Zug 1 + 2</span>
-        <span class="orgchart-name">Lt Roman Herzog</span>
-      </div>
-
-      <div class="orgchart-node orgchart-node--fach">
-        <span class="orgchart-role">Offizier TLF/MS</span>
-        <span class="orgchart-name">Lt Pius Köpfli</span>
-        <span class="orgchart-role">Maschinistenoffizier</span>
-        <span class="orgchart-name">Lt Livio Bernet</span>
-      </div>
-
-      <div class="orgchart-node orgchart-node--material">
-        <span class="orgchart-role">Materialoffizier</span>
-        <span class="orgchart-name">Oblt Thomas Kamber</span>
-      </div>
-
-      <div class="orgchart-node-pair">
-        <div class="orgchart-node orgchart-node--material">
-          <span class="orgchart-role">Materialwart</span>
-          <span class="orgchart-name">Kpl Ramon Troxler</span>
+      <div class="orgchart-subtree">
+        <div class="orgchart-node orgchart-node--zug">
+          <span class="orgchart-role">Zugführer Zug 1</span>
+          <span class="orgchart-name">Oblt Erwin Burkard</span>
+          <span class="orgchart-role">Zugführer Stv. Zug 1</span>
+          <span class="orgchart-name">Lt Kilian Bussmann</span>
         </div>
-        <div class="orgchart-node orgchart-node--material">
-          <span class="orgchart-role">Materialwart Stv.</span>
-          <span class="orgchart-name">Sdt Roger Schmidiger<br>Sdt Philipp Erni</span>
+        <div class="orgchart-subtree-children">
+          <div class="orgchart-node orgchart-node--fach">
+            <span class="orgchart-role">Offizier TLF/MS</span>
+            <span class="orgchart-name">Lt Pius Köpfli</span>
+            <span class="orgchart-role">Maschinistenoffizier</span>
+            <span class="orgchart-name">Lt Livio Bernet</span>
+          </div>
+          <div class="orgchart-subtree">
+            <div class="orgchart-node orgchart-node--material">
+              <span class="orgchart-role">Materialoffizier</span>
+              <span class="orgchart-name">Oblt Thomas Kamber</span>
+            </div>
+            <div class="orgchart-subtree-children">
+              <div class="orgchart-node orgchart-node--material">
+                <span class="orgchart-role">Materialwart</span>
+                <span class="orgchart-name">Kpl Ramon Troxler</span>
+              </div>
+              <div class="orgchart-node orgchart-node--material">
+                <span class="orgchart-role">Materialwart Stv.</span>
+                <span class="orgchart-name">Sdt Roger Schmidiger<br>Sdt Philipp Erni</span>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -93,77 +81,103 @@ Das aktuelle Organigramm der {{ site.title }} zeigt unsere Kommandostruktur und 
     <div class="orgchart-col orgchart-col--stab">
       <h3 class="orgchart-col-title">Kommandostab</h3>
 
-      <div class="orgchart-node-pair">
-        <div class="orgchart-node orgchart-node--command-alt">
-          <span class="orgchart-role">Kommandant Stv. 1</span>
-          <span class="orgchart-name">Oblt Thomas Kamber</span>
-        </div>
-        <div class="orgchart-node orgchart-node--command-alt">
-          <span class="orgchart-role">Kommandant Stv. 2</span>
-          <span class="orgchart-name">Oblt Urs Niederberger</span>
-        </div>
+      <div class="orgchart-node orgchart-node--command-alt">
+        <span class="orgchart-role">Kommandant Stv. 1</span>
+        <span class="orgchart-name">Oblt Thomas Kamber</span>
       </div>
 
-      <div class="orgchart-node-pair">
-        <div class="orgchart-node orgchart-node--command-alt">
-          <span class="orgchart-role">Ausbildungsoffizier</span>
-          <span class="orgchart-name">Lt Mathias Niggli</span>
-        </div>
-        <div class="orgchart-node orgchart-node--command-alt">
-          <span class="orgchart-role">Administration</span>
-          <span class="orgchart-name">Lt Karin Helfenstein</span>
-        </div>
+      <div class="orgchart-node orgchart-node--command-alt">
+        <span class="orgchart-role">Kommandant Stv. 2</span>
+        <span class="orgchart-name">Oblt Urs Niederberger</span>
+      </div>
+
+      <div class="orgchart-node orgchart-node--command-alt">
+        <span class="orgchart-role">Ausbildungsoffizier</span>
+        <span class="orgchart-name">Lt Mathias Niggli</span>
+      </div>
+
+      <div class="orgchart-node orgchart-node--command-alt">
+        <span class="orgchart-role">Administration</span>
+        <span class="orgchart-name">Lt Karin Helfenstein</span>
       </div>
     </div>
 
     <div class="orgchart-col">
       <h3 class="orgchart-col-title">Zug 2</h3>
 
-      <div class="orgchart-node orgchart-node--zug">
-        <span class="orgchart-role">Zugführer Zug 2</span>
-        <span class="orgchart-name">Oblt Urs Niederberger</span>
-        <span class="orgchart-role">Zugführer Stv. Zug 2</span>
-        <span class="orgchart-name">Lt Pius Köpfli</span>
-      </div>
-
-      <div class="orgchart-node orgchart-node--fach">
-        <span class="orgchart-role">Atemschutzoffizier Zug 1 + 2</span>
-        <span class="orgchart-name">Lt Roman Herzog</span>
-      </div>
-
-      <div class="orgchart-node orgchart-node--fach">
-        <span class="orgchart-role">Ölwehr-Offizier</span>
-        <span class="orgchart-name">Oblt Thomas Kamber</span>
-      </div>
-
-      <div class="orgchart-node orgchart-node--fach">
-        <span class="orgchart-role">Absturzsicherung</span>
-        <span class="orgchart-name">Kpl Chantal Sidler</span>
-      </div>
-
-      <div class="orgchart-node orgchart-node--fach">
-        <span class="orgchart-role">Einsatzplanung</span>
-        <span class="orgchart-name">Lt Iwan Bütler</span>
-      </div>
-
-      <div class="orgchart-node orgchart-node--fach">
-        <span class="orgchart-role">Spezialisten-Offizier</span>
-        <span class="orgchart-name">Lt Florian Koller</span>
-      </div>
-
-      <div class="orgchart-node orgchart-node--fach">
-        <span class="orgchart-role">Chef Elektro</span>
-        <span class="orgchart-name">Lt Florian Koller</span>
-        <span class="orgchart-role">Chef Sanität</span>
-        <span class="orgchart-name">Kpl Nicola Kaufmann</span>
-        <span class="orgchart-role">Chef Verkehr</span>
-        <span class="orgchart-name">Lt Mathias Niggli</span>
+      <div class="orgchart-subtree">
+        <div class="orgchart-node orgchart-node--zug">
+          <span class="orgchart-role">Zugführer Zug 2</span>
+          <span class="orgchart-name">Oblt Urs Niederberger</span>
+          <span class="orgchart-role">Zugführer Stv. Zug 2</span>
+          <span class="orgchart-name">Lt Pius Köpfli</span>
+        </div>
+        <div class="orgchart-subtree-children">
+          <div class="orgchart-node orgchart-node--fach">
+            <span class="orgchart-role">Ölwehr-Offizier</span>
+            <span class="orgchart-name">Oblt Thomas Kamber</span>
+          </div>
+          <div class="orgchart-node orgchart-node--fach">
+            <span class="orgchart-role">Absturzsicherung</span>
+            <span class="orgchart-name">Kpl Chantal Sidler</span>
+          </div>
+          <div class="orgchart-node orgchart-node--fach">
+            <span class="orgchart-role">Einsatzplanung</span>
+            <span class="orgchart-name">Lt Florian Koller</span>
+          </div>
+        </div>
       </div>
     </div>
 
   </div>
 
-  <div class="orgchart-node orgchart-node--material orgchart-node--magazin" data-og-role="magazin">
+  <div class="orgchart-columns orgchart-columns--zweite-reihe">
+
+    <div class="orgchart-col">
+      <h3 class="orgchart-col-title">Atemschutz Zug 1 + 2</h3>
+
+      <div class="orgchart-subtree">
+        <div class="orgchart-node orgchart-node--fach">
+          <span class="orgchart-role">Atemschutzoffizier</span>
+          <span class="orgchart-name">Lt Kilian Bussmann</span>
+        </div>
+        <div class="orgchart-subtree-children">
+          <div class="orgchart-node orgchart-node--fach">
+            <span class="orgchart-role">Atemschutz Stv.</span>
+            <span class="orgchart-name">Lt Patrick von Niederhäusern<br>Lt Roman Herzog</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="orgchart-col">
+      <h3 class="orgchart-col-title">Spezialisten</h3>
+
+      <div class="orgchart-subtree">
+        <div class="orgchart-node orgchart-node--fach">
+          <span class="orgchart-role">Spezialisten-Offizier</span>
+          <span class="orgchart-name">Lt Florian Koller</span>
+        </div>
+        <div class="orgchart-subtree-children">
+          <div class="orgchart-node orgchart-node--fach">
+            <span class="orgchart-role">Chef Elektro</span>
+            <span class="orgchart-name">Lt Florian Koller</span>
+          </div>
+          <div class="orgchart-node orgchart-node--fach">
+            <span class="orgchart-role">Chef Sanität</span>
+            <span class="orgchart-name">Kpl Nicola Kaufmann</span>
+          </div>
+          <div class="orgchart-node orgchart-node--fach">
+            <span class="orgchart-role">Chef Verkehr</span>
+            <span class="orgchart-name">Lt Mathias Niggli</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="orgchart-node orgchart-node--material orgchart-node--magazin">
     <span class="orgchart-role">Magazin Sempach</span>
     <span class="orgchart-name orgchart-liste"><span>TLF</span> · <span>Materialfahrzeug</span> · <span>SV</span> · <span>Personentransporter</span> · <span>2 Zugfahrzeuge</span></span>
   </div>
