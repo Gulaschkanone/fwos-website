@@ -141,6 +141,13 @@ impressum.md            Impressum / Datenschutz
 
 ## Deployment
 
-Die Seite kann z. B. über GitHub Pages, Netlify oder Vercel gehostet werden.
-Für GitHub Pages reicht in der Regel ein Push auf den `main`-Branch mit
-aktiviertem Pages-Build aus `_config.yml`/Jekyll.
+Jeder Push auf `main` baut die Seite und lädt sie per rsync auf den VPS
+(`.github/workflows/deploy-vps.yml`, Ziel `/var/www/fwos`). Caddy liefert sie
+unter https://fwos.ch aus; die Konfiguration steht in `deploy/Caddyfile` und
+muss bei Änderungen von Hand nach `/etc/caddy/Caddyfile` auf dem VPS kopiert
+werden (danach `sudo systemctl reload caddy`).
+
+Die Content-Security-Policy dort erlaubt nur Dateien von fwos.ch selbst:
+keine `style="…"`-Attribute, keine `<script>`-Blöcke im HTML und keine
+Skripte, Schriften oder Styles von CDNs. Fremde Bibliotheken unter
+`assets/lib/` ablegen.
