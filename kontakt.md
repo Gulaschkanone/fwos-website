@@ -5,7 +5,7 @@ permalink: /kontakt/
 layout: page
 ---
 
-<div style="display:grid;grid-template-columns:1.2fr 1fr;gap:48px;" class="kontakt-grid">
+<div class="kontakt-grid">
   <div>
     <h2>Es brennt — was tun?</h2>
     <ol class="steps">
@@ -20,7 +20,7 @@ layout: page
       <li><div><strong>Brand bekämpfen</strong> mit Decken, Wassereimern, Handfeuerlöscher oder Löschposten.</div></li>
     </ol>
 
-    <h2 style="margin-top:48px;">Notruf-Telefonnummern</h2>
+    <h2 class="abstand-oben">Notruf-Telefonnummern</h2>
     <ul class="emergency-list">
       {% for n in site.emergency_numbers %}
         <li>
@@ -32,12 +32,12 @@ layout: page
   </div>
 
   <div>
-    <div class="panel" style="margin-bottom:24px;">
+    <div class="panel kontakt-panel">
       <h3>Kommandant</h3>
       <p>{{ site.contact.kommandant }}</p>
-      <h3 style="margin-top:20px;">Adresse</h3>
+      <h3>Adresse</h3>
       <p>{{ site.title }}<br>{{ site.contact.strasse }}<br>{{ site.contact.ort }}</p>
-      <h3 style="margin-top:20px;">Erreichbarkeit</h3>
+      <h3>Erreichbarkeit</h3>
       <p>
         <a href="mailto:{{ site.contact.info_email }}">{{ site.contact.info_email }}</a><br>
         <a href="mailto:{{ site.contact.email }}">{{ site.contact.email }}</a><br>
@@ -49,7 +49,7 @@ layout: page
       <h3>Nachricht schreiben</h3>
       <form class="form-grid" action="{{ site.formular_url }}" method="POST">
         <input type="hidden" name="_subject" value="Webseite: Kontaktanfrage">
-        <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+        <input type="text" name="_honey" class="honeypot" tabindex="-1" autocomplete="off">
         <div>
           <label for="c-name">Name</label>
           <input type="text" id="c-name" name="name" required>

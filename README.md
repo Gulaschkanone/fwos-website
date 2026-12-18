@@ -114,13 +114,11 @@ impressum.md            Impressum / Datenschutz
    `short_title`) verwendet (`.brand-mark` in `_includes/header.html` /
    `footer.html`). Für ein echtes Logo `<img>`-Tag einsetzen und Datei unter
    `assets/images/` ablegen.
-2. **Hero-Bild**: Der Hero-Bereich nutzt aktuell einen Rot-Verlauf. Für ein
-   Foto (z. B. Feuerwehrfahrzeug) eine eigene Aufnahme unter
-   `assets/images/hero.jpg` ablegen und in `assets/css/main.scss` bei
-   `.hero::after` `var(--hero-image, none)` durch
-   `url("/assets/images/hero.jpg")` ersetzen bzw. das Inline-Style
-   `style="--hero-image:url(...)"` auf `<section class="hero">` in
-   `index.html` setzen.
+2. **Hero-Bild**: Pfad in `_config.yml` unter `hero_image` eintragen (leer =
+   Rot-Verlauf ohne Foto). `assets/css/main.scss` setzt daraus die Variable
+   `--hero-image`. Keine Inline-Styles (`style="…"`) und keine Skripte von
+   fremden Servern verwenden: Die Content-Security-Policy auf fwos.ch
+   blockiert beides. FullCalendar liegt deshalb unter `assets/lib/`.
 3. **Neuigkeiten**: Neue Datei in `_posts/` nach dem Schema
    `YYYY-MM-DD-titel.md` mit Front Matter (`title`, `date`) anlegen.
 4. **Einsätze**: werden in der App (app.fwos.ch → Einsätze) erfasst, mit

@@ -2,7 +2,7 @@
 layout: default
 title: Home
 ---
-<section class="hero"{% if site.hero_image and site.hero_image != "" %} style="--hero-image:url('{{ site.hero_image | relative_url }}')"{% endif %}>
+<section class="hero">
   <div class="container hero-inner">
     <span class="eyebrow">{{ site.short_title | default: site.title }}</span>
     <h1>{{ site.tagline }}</h1>
@@ -69,7 +69,7 @@ title: Home
         <div class="panel-icon">☎️</div>
         <h3>Im Notfall</h3>
         <p>Feuerwehr-Notruf</p>
-        <p style="font-size:2rem;font-weight:800;margin-bottom:0;">118</p>
+        <p class="panel-notruf">118</p>
       </div>
 
       <div class="panel">

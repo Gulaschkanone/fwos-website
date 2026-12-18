@@ -3,15 +3,15 @@ layout: default
 ---
 <section class="page-hero">
   <div class="container">
-    <span class="eyebrow" style="color:#FFD9D3;">{{ page.date | date: "%d. %B %Y" }}</span><br>
+    <span class="eyebrow">{{ page.date | date: "%d. %B %Y" }}</span><br>
     <h1>{{ page.title }}</h1>
   </div>
 </section>
 
 <article class="page-content post-body">
-  <div class="container" style="max-width:760px;">
+  <div class="container container-schmal">
     {{ content }}
     {% include galerie.html %}
-    <p style="margin-top:40px;"><a href="{{ '/neuigkeiten/' | relative_url }}">&larr; Zurück zu allen Neuigkeiten</a></p>
+    <p class="zurueck-link"><a href="{{ '/neuigkeiten/' | relative_url }}">&larr; Zurück zu allen Neuigkeiten</a></p>
   </div>
 </article>

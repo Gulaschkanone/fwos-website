@@ -252,6 +252,9 @@ p { margin: 0 0 1em; }
   background-position: center;
   background-repeat: no-repeat;
   overflow: hidden;
+  {%- if site.hero_image and site.hero_image != "" %}
+  --hero-image: url("{{ site.hero_image | relative_url }}");
+  {%- endif %}
 }
 .hero-inner {
   position: relative;
@@ -567,6 +570,9 @@ p { margin: 0 0 1em; }
 .site-footer ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; font-size: .92rem; }
 .footer-brand .brand-logo { height: 48px; }
 .footer-brand .brand-mark { background: $paper; color: $feuerrot; }
+.footer-brand .brand { margin-bottom: 14px; }
+.footer-brand .brand-text .name { color: #fff; }
+.site-footer li strong { color: #fff; }
 .footer-brand p { color: rgba(255,255,255,.7); font-size: .9rem; max-width: 320px; }
 .footer-bottom {
   border-top: 1px solid rgba(255,255,255,.15);
@@ -879,6 +885,7 @@ $og-material: #B7862C;
   padding: 56px 0;
 }
 .page-hero h1 { color: $paper; margin: 0; }
+.page-hero .eyebrow { color: #FFD9D3; }
 .page-content {
   padding: 56px 0;
 }
@@ -1105,3 +1112,27 @@ $og-material: #B7862C;
 .termine-abo code { word-break: break-all; }
 .termine-hinweis { font-size: .9rem; color: $ink-soft; }
 #termine-fehler { color: $feuerrot-dark; font-weight: 600; }
+
+// ---------------------------------------------------------------------------
+// Hilfsklassen (statt Inline-Styles: die Content-Security-Policy auf fwos.ch
+// erlaubt keine style-Attribute)
+// ---------------------------------------------------------------------------
+.container-schmal { max-width: 760px; }
+.container-mittel { max-width: 820px; }
+.zurueck-link { margin-top: 40px; }
+.abstand-oben { margin-top: 48px; }
+.text-center { text-align: center; }
+.honeypot { display: none; }
+.hinweis-klein { margin-top: 32px; color: #4A4744; font-size: .9rem; }
+.panel-notruf { font-size: 2rem; font-weight: 800; margin-bottom: 0; }
+
+.kontakt-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 48px;
+}
+.kontakt-panel { margin-bottom: 24px; }
+.kontakt-panel p + h3 { margin-top: 20px; }
+@media (max-width: 860px) {
+  .kontakt-grid { grid-template-columns: 1fr; }
+}

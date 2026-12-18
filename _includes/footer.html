@@ -2,13 +2,13 @@
   <div class="container">
     <div class="footer-grid">
       <div class="footer-brand">
-        <a class="brand" href="{{ '/' | relative_url }}" style="margin-bottom:14px;">
+        <a class="brand" href="{{ '/' | relative_url }}">
           {% if site.logo %}
             <span class="brand-logo-plate"><img class="brand-logo" src="{{ site.logo | relative_url }}" alt="{{ site.title }}"></span>
           {% else %}
             <span class="brand-mark">{{ site.short_title | default: site.title | slice: 0, 2 | upcase }}</span>
             <span class="brand-text">
-              <span class="name" style="color:#fff;">{{ site.title }}</span>
+              <span class="name">{{ site.title }}</span>
             </span>
           {% endif %}
         </a>
@@ -28,7 +28,7 @@
         <h4>Notruf</h4>
         <ul>
           {% for n in site.emergency_numbers %}
-            <li>{{ n.name }}: <strong style="color:#fff;">{{ n.number }}</strong></li>
+            <li>{{ n.name }}: <strong>{{ n.number }}</strong></li>
           {% endfor %}
         </ul>
       </div>
