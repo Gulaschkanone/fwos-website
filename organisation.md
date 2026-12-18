@@ -138,12 +138,12 @@ Das aktuelle Organigramm der {{ site.title }} zeigt unsere Kommandostruktur und 
 
       <div class="orgchart-subtree">
         <div class="orgchart-node orgchart-node--fach">
-          <span class="orgchart-role">Atemschutzoffizier</span>
+          <span class="orgchart-role">Chef Atemschutz</span>
           <span class="orgchart-name">Lt Kilian Bussmann</span>
         </div>
         <div class="orgchart-subtree-children">
           <div class="orgchart-node orgchart-node--fach">
-            <span class="orgchart-role">Atemschutz Stv.</span>
+            <span class="orgchart-role">Atemschutzoffiziere</span>
             <span class="orgchart-name">Lt Patrick von Niederhäusern<br>Lt Roman Herzog</span>
           </div>
         </div>
