@@ -8,6 +8,8 @@ fwos.ch {
     encode zstd gzip
     # Öffentlicher Terminkalender (Abo-Links und termine.json) kommt aus der App
     reverse_proxy /kalender/* 127.0.0.1:8000
+    # Kontakt- und Mitglied-werden-Formular: die App schickt die Angaben per Mail
+    reverse_proxy /formular/* 127.0.0.1:8000
     file_server
     header {
         Strict-Transport-Security "max-age=31536000"
@@ -15,8 +17,7 @@ fwos.ch {
         X-Frame-Options "SAMEORIGIN"
         Referrer-Policy "strict-origin-when-cross-origin"
         # Nur eigene Dateien: keine Inline-Styles/-Skripte, nichts von fremden Servern.
-        # Ausnahme: die Formulare senden an FormSubmit (formular_url in _config.yml).
-        Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://formsubmit.co; frame-ancestors 'self'"
+        Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
         -Server
     }
     # Eigene Fehlerseite von Jekyll für nicht vorhandene Seiten

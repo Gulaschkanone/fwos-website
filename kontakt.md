@@ -47,8 +47,7 @@ layout: page
 
     <div class="panel">
       <h3>Nachricht schreiben</h3>
-      <form class="form-grid" action="{{ site.formular_url }}" method="POST">
-        <input type="hidden" name="_subject" value="Webseite: Kontaktanfrage">
+      <form class="form-grid" action="{{ site.formular_url }}/kontakt" method="POST">
         <input type="text" name="_honey" class="honeypot" tabindex="-1" autocomplete="off">
         <div>
           <label for="c-name">Name</label>
@@ -69,9 +68,3 @@ layout: page
     </div>
   </div>
 </div>
-
-<style>
-  @media (max-width: 760px) {
-    .kontakt-grid { grid-template-columns: 1fr !important; }
-  }
-</style>

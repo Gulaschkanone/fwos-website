@@ -15,8 +15,7 @@ Dann melde dich bei uns. Wir setzen uns mit dir in Verbindung.
 
 <h2>Interessiert?</h2>
 
-<form class="form-grid" action="{{ site.formular_url }}" method="POST">
-  <input type="hidden" name="_subject" value="Webseite: Interesse an Mitgliedschaft">
+<form class="form-grid" action="{{ site.formular_url }}/mitglied" method="POST">
   <input type="text" name="_honey" class="honeypot" tabindex="-1" autocomplete="off">
   <div>
     <label for="name">Name</label>

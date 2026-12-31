@@ -19,4 +19,4 @@ Der Herausgeber übernimmt keinerlei Gewähr für die Aktualität, Richtigkeit u
 
 ## Datenschutz
 
-Über die Formulare übermittelte Daten werden ausschliesslich zur Bearbeitung deiner Anfrage verwendet. Für die Zustellung per E-Mail nutzen wir den externen Dienst [FormSubmit](https://formsubmit.co); deine Angaben werden dazu an diesen Dienst übertragen.
+Über die Formulare übermittelte Daten werden ausschliesslich zur Bearbeitung deiner Anfrage verwendet. Sie werden von unserem eigenen Server per E-Mail an {{ site.contact.info_email }} weitergeleitet und auf dem Server nicht gespeichert.

@@ -32,9 +32,9 @@ contact:
   info_email: "info@fwos.ch"
   email: "kommandant@fwos.ch"
 
-# Formulare (Kontakt, Mitglied werden): vorübergehend über den Dienst FormSubmit,
-# der die Eingaben per Mail weiterleitet. Kein SMTP-Login nötig.
-formular_url: "https://formsubmit.co/info@fwos.ch"
+# Formulare (Kontakt, Mitglied werden): Caddy leitet /formular/* an die App weiter,
+# die die Angaben per Mail an info@fwos.ch schickt und auf /danke/ zurückleitet.
+formular_url: "/formular"
 
 # Notrufnummern (Panel "Im Notfall")
 emergency_numbers:

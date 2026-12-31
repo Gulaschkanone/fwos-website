@@ -132,12 +132,14 @@ impressum.md            Impressum / Datenschutz
    `standort`, `order` (Sortierung in der Übersicht) und optional `image`
    (Pfad zu einem Foto unter `assets/images/fahrzeuge/`) — ohne Bild wird
    ersatzweise das `icon`-Emoji angezeigt.
-6. **Formulare**: `mitglied-werden.md` und `kontakt.md` senden vorübergehend
-   über [FormSubmit](https://formsubmit.co) an `info@fwos.ch` (Einstellung
-   `formular_url` in `_config.yml`). Beim ersten Absenden schickt FormSubmit
-   eine Aktivierungsmail an diese Adresse; erst nach dem Klick darin werden
-   Anfragen zugestellt. Wird der Dienst gewechselt, auch den Datenschutztext
-   in `impressum.md` anpassen.
+6. **Formulare**: `mitglied-werden.md` und `kontakt.md` senden an
+   `/formular/kontakt` bzw. `/formular/mitglied` (`formular_url` in
+   `_config.yml`). Caddy leitet das an die App weiter (Repository `fwos_app`,
+   `app/routes/formular_routes.py`); sie schickt die Angaben per Mail an
+   `info@fwos.ch` («Antworten» geht an die Person, die das Formular ausgefüllt
+   hat) und leitet auf `/danke/` weiter. Feldnamen `name`, `email`, `message`
+   bzw. `telefon` und das versteckte Feld `_honey` (gegen Bots) müssen zur App
+   passen. Lokal unter `jekyll serve` funktionieren die Formulare nicht.
 
 ## Deployment
 
