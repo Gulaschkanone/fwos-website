@@ -1,0 +1,26 @@
+{%- comment -%}
+  Strukturierte Daten (schema.org) für Suchmaschinen, nur auf der Startseite.
+  Alle Werte stammen aus _config.yml. «jsonify» setzt die Anführungszeichen selbst.
+{%- endcomment -%}
+{%- assign plz = site.contact.ort | split: " " | first -%}
+{%- assign ortschaft = site.contact.ort | remove_first: plz | strip -%}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FireStation",
+  "name": {{ site.title | jsonify }},
+  "alternateName": {{ site.kuerzel | jsonify }},
+  "url": {{ "/" | absolute_url | jsonify }},
+  "logo": {{ site.logo | absolute_url | jsonify }},
+  "email": {{ site.contact.info_email | jsonify }},
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": {{ site.contact.strasse | jsonify }},
+    "postalCode": {{ plz | jsonify }},
+    "addressLocality": {{ ortschaft | jsonify }},
+    "addressRegion": "LU",
+    "addressCountry": "CH"
+  },
+  "areaServed": {{ site.stats.gemeinden | split: ", " | jsonify }}
+}
+</script>

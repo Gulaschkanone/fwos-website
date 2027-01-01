@@ -149,6 +149,18 @@ unter https://fwos.ch aus; die Konfiguration steht in `deploy/Caddyfile` und
 muss bei Änderungen von Hand nach `/etc/caddy/Caddyfile` auf dem VPS kopiert
 werden (danach `sudo systemctl reload caddy`).
 
+Das Zugriffsprotokoll liegt mit gekürzten IP-Adressen in
+`/var/log/caddy/fwos.log` und wird täglich rotiert und rund 30 Tage aufbewahrt
+(so steht es auch im Impressum). Auf einem neuen Server den Ordner vorher
+einmalig anlegen; ohne das SELinux-Label scheitert das Neuladen von Caddy mit
+«permission denied»:
+
+```bash
+sudo install -d -o caddy -g caddy -m 750 /var/log/caddy
+sudo semanage fcontext -a -t httpd_var_lib_t '/var/log/caddy(/.*)?'
+sudo restorecon -Rv /var/log/caddy
+```
+
 Die Content-Security-Policy dort erlaubt nur Dateien von fwos.ch selbst:
 keine `style="…"`-Attribute, keine `<script>`-Blöcke im HTML und keine
 Skripte, Schriften oder Styles von CDNs. Fremde Bibliotheken unter

@@ -15,7 +15,7 @@
   var schmal = window.matchMedia('(max-width: 700px)');
 
   var kalender = new FullCalendar.Calendar(document.getElementById('termine-kalender'), {
-    locale: 'de',
+    locale: 'de-CH',
     timeZone: 'local',
     initialView: schmal.matches ? 'listMonth' : 'dayGridMonth',
     headerToolbar: { left: 'prev,next today', center: 'title', right: 'dayGridMonth,listMonth' },

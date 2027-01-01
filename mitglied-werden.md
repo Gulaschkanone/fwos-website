@@ -1,5 +1,5 @@
 ---
-title: Mitglied werden
+title: Mitglied der Feuerwehr Oberer Sempachersee werden
 eyebrow: Wir suchen Verstärkung
 permalink: /mitglied-werden/
 layout: page

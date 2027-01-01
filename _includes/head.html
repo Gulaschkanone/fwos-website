@@ -8,3 +8,4 @@
 {% endif %}<link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">
 {% seo %}
 {% feed_meta %}
+{% if page.url == "/" %}{% include strukturierte-daten.html %}{% endif %}

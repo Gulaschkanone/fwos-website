@@ -20,3 +20,5 @@ Der Herausgeber übernimmt keinerlei Gewähr für die Aktualität, Richtigkeit u
 ## Datenschutz
 
 Über die Formulare übermittelte Daten werden ausschliesslich zur Bearbeitung deiner Anfrage verwendet. Sie werden von unserem eigenen Server per E-Mail an {{ site.contact.info_email }} weitergeleitet und auf dem Server nicht gespeichert.
+
+Beim Besuch dieser Website protokolliert unser Server die Zugriffe, um den sicheren und störungsfreien Betrieb zu gewährleisten. Erfasst werden die gekürzte IP-Adresse, Datum und Uhrzeit, die aufgerufene Adresse sowie technische Angaben, die dein Browser übermittelt (z. B. Browsertyp und zuvor besuchte Seite). Die IP-Adresse wird vor dem Speichern gekürzt. Die Protokolle werden nach rund 30 Tagen gelöscht.

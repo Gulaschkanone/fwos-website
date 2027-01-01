@@ -3,6 +3,7 @@
 # ---------------------------------------------------------------------------
 title: "Feuerwehr Oberer Sempachersee"
 short_title: "FW Oberer Sempachersee"
+kuerzel: "FWOS"
 logo: "/assets/images/fwos.webp"
 # Hintergrundfoto im Hero-Bereich der Startseite (z. B. Feuerwehrauto).
 # Datei unter diesem Pfad ablegen (leer lassen = Rot-Verlauf ohne Foto).
@@ -15,6 +16,8 @@ description: >-
   rund um die Uhr für die Sicherheit der Bevölkerung.
 url: "https://fwos.ch"
 baseurl: ""
+# Sprache für og:locale (Link-Vorschau) und RSS-Feed
+lang: "de-CH"
 
 # Einsatzgebiet / Kennzahlen (werden auf der Startseite angezeigt)
 stats:
@@ -28,7 +31,7 @@ stats:
 contact:
   kommandant: "Hptm. Markus Jaussi"
   strasse: "Weihermatte 3"
-  ort: "6210 Sempach"
+  ort: "6204 Sempach"
   info_email: "info@fwos.ch"
   email: "kommandant@fwos.ch"
 

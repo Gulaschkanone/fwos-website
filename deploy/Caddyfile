@@ -6,6 +6,27 @@
 fwos.ch {
     root * /var/www/fwos
     encode zstd gzip
+    # Zugriffsprotokoll mit gekürzten IP-Adressen (IPv4 /24, IPv6 /48)
+    log {
+        output file /var/log/caddy/fwos.log {
+            # Täglich rotieren, sonst bleiben Einträge bis 100 MB in der aktiven Datei
+            roll_interval 24h
+            roll_keep_for 30d
+        }
+        format filter {
+            wrap json
+            fields {
+                request>remote_ip ip_mask {
+                    ipv4 24
+                    ipv6 48
+                }
+                request>client_ip ip_mask {
+                    ipv4 24
+                    ipv6 48
+                }
+            }
+        }
+    }
     # Öffentlicher Terminkalender (Abo-Links und termine.json) kommt aus der App
     reverse_proxy /kalender/* 127.0.0.1:8000
     # Kontakt- und Mitglied-werden-Formular: die App schickt die Angaben per Mail
@@ -52,6 +73,7 @@ app.fwos.ch {
         X-Frame-Options "DENY"
         Referrer-Policy "strict-origin-when-cross-origin"
         Permissions-Policy "camera=(), microphone=(), geolocation=()"
+        Content-Security-Policy-Report-Only "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
         -Server
     }
 }
