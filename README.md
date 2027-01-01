@@ -165,3 +165,34 @@ Die Content-Security-Policy dort erlaubt nur Dateien von fwos.ch selbst:
 keine `style="…"`-Attribute, keine `<script>`-Blöcke im HTML und keine
 Skripte, Schriften oder Styles von CDNs. Fremde Bibliotheken unter
 `assets/lib/` ablegen.
+
+## Besucherzahlen auswerten
+
+Ausgewertet wird das Zugriffsprotokoll von Caddy (siehe Deployment) direkt auf
+dem VPS mit [GoAccess](https://goaccess.io/). Einmalig installieren:
+
+```bash
+sudo dnf install epel-release
+sudo dnf install goaccess
+```
+
+Auswertung im Terminal anzeigen (beenden mit `q`):
+
+```bash
+sudo sh -c 'zcat -f /var/log/caddy/fwos*.log*' \
+  | grep -v '"uri":"/kalender/' \
+  | goaccess - --log-format=CADDY --ignore-crawlers
+```
+
+`grep` lässt die automatischen Abrufe der Kalender-Abos weg,
+`--ignore-crawlers` bekannte Bots. Massgebend ist «Unique Visitors» pro Tag;
+«Hits» zählt jede Anfrage, auch Bilder und CSS.
+
+Die Zahlen sind eine Grössenordnung, keine exakte Zählung:
+
+- Wegen der gekürzten IP-Adressen zählen Personen im gleichen Netz mit
+  gleichem Browser als eine.
+- Getarnte Bots werden mitgezählt, und wer an mehreren Tagen kommt, zählt
+  jeden Tag neu.
+- Die Daten beginnen am 1. Januar 2027 und reichen höchstens rund 30 Tage
+  zurück. Für längere Vergleiche die Zahlen monatlich notieren.
